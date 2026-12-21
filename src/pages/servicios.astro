@@ -262,10 +262,10 @@ html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
   btn.textContent=root.dataset.theme==='light'?'☾':'☀';
   btn.onclick=()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('uxui-theme',next);btn.textContent=next==='light'?'☾':'☀';};
   header.appendChild(btn);
-  const top=document.createElement('button');
+  const top=document.createElement('a');top.href='#';
   top.className='to-top'; top.type='button'; top.textContent='↑';
   top.setAttribute('aria-label','Volver arriba');
-  top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+  top.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTop=0;};
   document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>600),{passive:true});
 })();

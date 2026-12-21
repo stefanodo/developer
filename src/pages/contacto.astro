@@ -409,5 +409,21 @@ h1 .grad{background-size:200% 100%;animation:shine 4s linear infinite}
  });
 })();
 </script>
-<style is:global>*{cursor:auto!important}.cursor,.cursor-ring{display:none!important}</style><style is:global>#cursor,#cursorRing{display:none!important}body{cursor:auto!important}</style></body>
+<style is:global>*{cursor:auto!important}.cursor,.cursor-ring{display:none!important}</style><style is:global>#cursor,#cursorRing{display:none!important}body{cursor:auto!important}</style><style is:global>
+/* espaciado pixel perfect */
+:root{--space:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h1{line-height:1.02;letter-spacing:-.02em;margin:0 0 24px}
+h2{line-height:1.08;letter-spacing:-.015em;margin:0 0 20px}
+h3{line-height:1.25;margin:0 0 12px}
+p{line-height:1.7}
+.eyebrow{margin:0 0 14px;letter-spacing:.14em}
+.grid{gap:24px}
+.cta{gap:14px;margin-top:32px}
+.card,.person{padding:28px}
+header{margin-top:16px}
+footer{padding:40px 0;gap:20px}
+@media(max-width:700px){.wrap{padding:0 18px}section{padding:48px 0}.card,.person{padding:22px}}
+</style></body>
 </html>

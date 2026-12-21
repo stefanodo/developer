@@ -202,6 +202,30 @@ html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
   <nav><a href="/">Inicio</a><a href="/servicios/">Servicios</a><a href="/proyectos/">Proyectos</a><a href="/fotografia/">Fotografía</a><a href="/video/">Vídeo</a><a href="/marketing/">Marketing</a><a href="/precios/">Precios</a><a href="/nosotros/">Nosotros</a><a href="/contacto/">Contacto</a></nav>
 </header>
 <main>
+  <section id="contacto">
+    <p class="eyebrow">Contacto</p>
+    <h2>Cuéntanos tu proyecto</h2>
+    <form id="contactForm" class="contact-form">
+      <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Nombre y apellidos"/></label>
+      <label>Tu email<input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"/></label>
+      <label>Tipo de proyecto
+        <select name="tipo">
+          <option>Fotografía para eventos</option>
+          <option>Book de modelaje</option>
+          <option>Vídeo para artistas</option>
+          <option>Podcast</option>
+          <option>Marketing digital</option>
+          <option>Web / tienda online</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Fecha o plazo<input name="fecha" placeholder="Ej.: 14 de febrero, Madrid"/></label>
+      <label class="full">Mensaje<textarea name="mensaje" rows="5" required placeholder="Qué necesitas, dónde y qué quieres conseguir…"></textarea></label>
+      <button class="btn btn-p" type="submit">Enviar por Instagram</button>
+      <p class="dim-note">Al enviar se copia tu mensaje y se abre nuestro Instagram para pegarlo en el DM. Sin registros ni spam.</p>
+    </form>
+  </section>
+
   <p class="volver-home"><a href="/">← Volver al inicio</a></p>
   <section class="hero" style="grid-template-columns:1fr;max-width:900px">
     <img class="avatar" src="/uxuimedia.svg" alt="uxui media" width="104" height="104"/>
@@ -244,29 +268,6 @@ html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
     <div class="cta" style="justify-content:flex-start"><a class="btn btn-p" href="https://www.instagram.com/foto.menico" target="_blank" rel="noopener">Ver @foto.menico en Instagram</a></div>
   </section>
 
-  <section id="contacto">
-    <p class="eyebrow">Contacto</p>
-    <h2>Cuéntanos tu proyecto</h2>
-    <form id="contactForm" class="contact-form">
-      <label>Tu nombre<input name="nombre" required autocomplete="name" placeholder="Nombre y apellidos"/></label>
-      <label>Tu email<input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"/></label>
-      <label>Tipo de proyecto
-        <select name="tipo">
-          <option>Fotografía para eventos</option>
-          <option>Book de modelaje</option>
-          <option>Vídeo para artistas</option>
-          <option>Podcast</option>
-          <option>Marketing digital</option>
-          <option>Web / tienda online</option>
-          <option>Otro</option>
-        </select>
-      </label>
-      <label>Fecha o plazo<input name="fecha" placeholder="Ej.: 14 de febrero, Madrid"/></label>
-      <label class="full">Mensaje<textarea name="mensaje" rows="5" required placeholder="Qué necesitas, dónde y qué quieres conseguir…"></textarea></label>
-      <button class="btn btn-p" type="submit">Enviar por Instagram</button>
-      <p class="dim-note">Al enviar se copia tu mensaje y se abre nuestro Instagram para pegarlo en el DM. Sin registros ni spam.</p>
-    </form>
-  </section>
 </main>
 <footer>
   <span>© 2026 uxui media · Stefano y Domenico Dell’Olio · Madrid</span>

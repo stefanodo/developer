@@ -1,5 +1,35 @@
 # uxui media
-Productora de marketing en Madrid norte (Pozuelo, La Moraleja, Valdebebas, Bernabeu). Fotografia, video, podcasts, eventos, books de modelaje, marketing digital y respuestas a resenas de Google. Stefano y Domenico Dell Olio.
-- Servicios: /servicios/
-- Precios: /precios/
-- Contacto: /contacto/
+
+> uxui media es una productora de marketing en Madrid formada por los hermanos Stefano Dell'Olio Prada y Domenico Dell Olio. Producimos fotografía, vídeo, podcasts, fotografía para eventos, books de modelaje, vídeos para artistas, marketing digital, branding UX/UI, webs y agentes de IA. Trabajamos en español, italiano e inglés, en Madrid y su área metropolitana, con base en el norte de Madrid.
+
+## Quiénes somos
+- Stefano Dell'Olio Prada: dirección creativa, marketing, web e IA. Instagram @uxuimedia, LinkedIn https://www.linkedin.com/in/stefanodellolioprada
+- Domenico Dell Olio: fotografía, vídeo, podcasts y presentación; actor de TV, presentador y periodista, creador de @foto.menico. Instagram @soydomenico y @foto.menico.
+
+## Servicios
+- Fotografía para eventos en Madrid: https://developer-iota-ten.vercel.app/eventos/
+- Books de modelaje en Madrid: https://developer-iota-ten.vercel.app/books/
+- Vídeos para artistas: https://developer-iota-ten.vercel.app/artistas/
+- Producción y dirección de podcasts: https://developer-iota-ten.vercel.app/podcasts/
+- Fotografía profesional: https://developer-iota-ten.vercel.app/fotografia/
+- Vídeo y reels: https://developer-iota-ten.vercel.app/video/
+- Marketing digital, SEO, reseñas de Google y agentes de IA: https://developer-iota-ten.vercel.app/marketing/
+- Todos los servicios: https://developer-iota-ten.vercel.app/servicios/
+- Paquetes y precios: https://developer-iota-ten.vercel.app/precios/
+- Proyectos: https://developer-iota-ten.vercel.app/proyectos/
+
+## Zonas
+- Pozuelo de Alarcón: https://developer-iota-ten.vercel.app/pozuelo/
+- La Moraleja: https://developer-iota-ten.vercel.app/la-moraleja/
+- Valdebebas: https://developer-iota-ten.vercel.app/valdebebas/
+- Bernabéu: https://developer-iota-ten.vercel.app/bernabeu/
+
+## Contacto
+- Formulario: https://developer-iota-ten.vercel.app/contacto/
+- Instagram: https://www.instagram.com/uxuimedia
+
+## Legal
+- Aviso legal: https://developer-iota-ten.vercel.app/aviso-legal/
+- Privacidad: https://developer-iota-ten.vercel.app/privacidad/
+- Cookies: https://developer-iota-ten.vercel.app/cookies/
+- Condiciones: https://developer-iota-ten.vercel.app/condiciones/

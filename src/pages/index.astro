@@ -180,6 +180,15 @@ img{max-width:100%}
 .cinema::before{top:0}.cinema::after{bottom:0}
 .cinema figcaption{position:absolute;z-index:3;left:2rem;bottom:12%;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:900;text-shadow:0 3px 24px rgba(0,0,0,.85);max-width:18ch;line-height:1.15}
 .noise{opacity:.09}
+
+.proj-grid{grid-template-columns:repeat(3,1fr)}
+.proj{padding:0;overflow:hidden}
+.proj img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.proj:hover img{transform:scale(1.08)}
+.proj h3,.proj p,.proj .tag{margin-left:1.4rem;margin-right:1.4rem}
+.proj h3{margin-top:1.2rem}.proj .tag{margin-bottom:1.4rem}
+@media(max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.proj-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -239,11 +248,10 @@ img{max-width:100%}
     </figure>
   </section>
   <section id="proyectos" class="reveal">
-    <p class="eyebrow">Proyectos recientes</p>
-    <h2>Trabajo real, en producción</h2>
-    <div class="grid">
-      {projects.map(p=>(<a class="card" href={p.url} target="_blank" rel="noopener"><h3>{p.name} ↗</h3><p>{p.desc}</p><span class="tag">{p.tag}</span></a>))}
-    </div>
+    <p class="eyebrow">Proyectos recientes · @foto.menico</p>
+    <h2>Trabajo real, recién salido de cámara</h2>
+    <div class="grid proj-grid"><a class="card proj" href="https://www.instagram.com/p/DeSHNS4iGmc/" target="_blank" rel="noopener"><img src="/fotomenico-1.svg" alt="Documentamos tu evento — @foto.menico" loading="lazy"/><h3>Documentamos tu evento ↗</h3><p>Cobertura fotográfica de eventos y pasarela.</p><span class="tag">@foto.menico</span></a><a class="card proj" href="https://www.instagram.com/p/DdcFD7UiLM_/" target="_blank" rel="noopener"><img src="/fotomenico-2.svg" alt="Postales de Madrid — @foto.menico" loading="lazy"/><h3>Postales de Madrid ↗</h3><p>Sesión editorial con @puri_pgm en Madrid.</p><span class="tag">@foto.menico</span></a><a class="card proj" href="https://www.instagram.com/p/DWw-9FriCnb/" target="_blank" rel="noopener"><img src="/fotomenico-3.svg" alt="Orgullo y motivación — @foto.menico" loading="lazy"/><h3>Orgullo y motivación ↗</h3><p>Sesión con @seeyouinhell16, la más celebrada de la cuenta.</p><span class="tag">@foto.menico</span></a><a class="card proj" href="https://www.instagram.com/p/DRu-G77iEQe/" target="_blank" rel="noopener"><img src="/fotomenico-4.svg" alt="Ibiza · Miss Mundo Segovia — @foto.menico" loading="lazy"/><h3>Ibiza · Miss Mundo Segovia ↗</h3><p>Fotones en Ibiza con @hidalgo… book en localización.</p><span class="tag">@foto.menico</span></a><a class="card proj" href="https://www.instagram.com/p/DNL417CsKZk/" target="_blank" rel="noopener"><img src="/fotomenico-5.svg" alt="Editorial en Madrid — @foto.menico" loading="lazy"/><h3>Editorial en Madrid ↗</h3><p>Fotos tipo editorial con @saenz_anaa.</p><span class="tag">@foto.menico</span></a><a class="card proj" href="https://www.instagram.com/p/DL-1_s9sdQm/" target="_blank" rel="noopener"><img src="/fotomenico-6.svg" alt="Moda casual — @foto.menico" loading="lazy"/><h3>Moda casual ↗</h3><p>Sesión para cliente de ropa casual para damas.</p><span class="tag">@foto.menico</span></a></div>
+    <div class="cta" style="justify-content:flex-start"><a class="btn btn-g" href="https://www.instagram.com/foto.menico" target="_blank" rel="noopener">Ver todo en @foto.menico</a></div>
   </section>
   <section class="reveal">
     <p class="eyebrow">Stack</p>

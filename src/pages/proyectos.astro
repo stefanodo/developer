@@ -168,6 +168,12 @@ img{max-width:100%}
 .proj h3{margin-top:1.2rem}.proj .tag{margin-bottom:1.4rem}
 @media(max-width:900px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.proj-grid{grid-template-columns:1fr}}
+
+/* fix thumbnails solapados */
+.proj-grid .card:nth-child(even){transform:none!important}
+.proj-grid{gap:1.4rem;align-items:start}
+.proj{height:100%}
+.reveal.on .proj-grid .card{transform:none}
 </style>
 </head>
 <body><div id="progress"></div><div class="noise"></div><div class="glow g1"></div><div class="glow g2"></div>

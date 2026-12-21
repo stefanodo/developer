@@ -159,6 +159,12 @@ img{max-width:100%}
 .cinema::before{top:0}.cinema::after{bottom:0}
 .cinema figcaption{position:absolute;z-index:3;left:2rem;bottom:12%;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:900;text-shadow:0 3px 24px rgba(0,0,0,.85);max-width:18ch;line-height:1.15}
 .noise{opacity:.09}
+
+/* fix thumbnails solapados */
+.proj-grid .card:nth-child(even){transform:none!important}
+.proj-grid{gap:1.4rem;align-items:start}
+.proj{height:100%}
+.reveal.on .proj-grid .card{transform:none}
 </style>
 </head>
 <body>

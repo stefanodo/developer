@@ -155,6 +155,20 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
 .gallery figure:hover img{transform:scale(1.12) rotate(1deg)}
 .gallery figcaption{position:absolute;left:1rem;bottom:1rem;font-weight:900;text-shadow:0 2px 18px rgba(0,0,0,.8);font-size:1.05rem}
 @media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery figure:nth-child(2),.gallery figure:nth-child(4){transform:none}}
+
+/* ===== DÚO + AUDITORÍA ESTILOS ===== */
+#servicios .card:nth-child(7),#servicios .card:nth-child(8),#servicios .card:nth-child(9){grid-column:span 2}
+@media(max-width:900px){#servicios .card{grid-column:span 1!important}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.person{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
+.person img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.person h3{font-size:1.6rem;margin:1rem 0 .3rem}
+.person .role{color:var(--b);font-weight:800}
+.person p{color:var(--muted);line-height:1.7}
+.person a{color:var(--ink);font-weight:800;text-decoration:none}
+.person a:hover{color:var(--c)}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+img{max-width:100%}
 </style>
 </head>
 <body>
@@ -170,7 +184,7 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
     <img class="avatar" src="/uxuimedia.svg" alt="uxui media" width="150" height="150" />
     <div><span class="badge">Madrid · Disponible para proyectos</span></div>
     <h1>Contenido que<br/>se ve, se siente<br/>y <span class="grad word" id="scramble">vende</span>.</h1>
-    <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, la persona detrás de <strong>uxui media</strong>: marketing digital, fotografía y vídeo con dirección de arte. Junto a mi hermano producimos fotografía para eventos, books de modelaje y vídeos para artistas, además de webs premium y agentes de IA que trabajan por tu negocio mientras tú creas.</p>
+    <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, la persona detrás de <strong>uxui media</strong>: marketing digital, fotografía y vídeo con dirección de arte. Junto a mi hermano Domenico producimos fotografía para eventos, books de modelaje y vídeos para artistas, además de webs premium y agentes de IA que trabajan por tu negocio mientras tú creas.</p>
     <div class="cta">
       <a class="btn btn-p" href="https://www.linkedin.com/in/stefanodellolioprada" target="_blank" rel="noopener">Hablemos en LinkedIn →</a>
       <a class="btn btn-g" href="#proyectos">Ver proyectos</a>
@@ -215,6 +229,27 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
     <p class="eyebrow">Stack</p>
     <h2>Herramientas de cada día</h2>
     <div class="chips">{stack.map(s=><span class="chip">{s}</span>)}</div>
+  </section>
+  
+  <section class="reveal">
+    <p class="eyebrow">El dúo</p>
+    <h2>Dos hermanos, una productora</h2>
+    <div class="duo">
+      <article class="person">
+        <img src="/uxuimedia.svg" alt="uxui media" width="96" height="96"/>
+        <h3>Stefano Dell’Olio Prada</h3>
+        <p class="role">Dirección creativa · Marketing · Web e IA</p>
+        <p>Frontend en Otto Group one.O, diseñador UX/UI y director de arte con más de 10 años creando marcas, webs y campañas. Pone la estrategia, el diseño y la tecnología.</p>
+        <a href="https://www.instagram.com/uxuimedia" target="_blank" rel="noopener">@uxuimedia ↗</a>
+      </article>
+      <article class="person">
+        <img src="/domenico.svg" alt="Domenico Dell Olio" width="96" height="96"/>
+        <h3>Domenico Dell Olio</h3>
+        <p class="role">Frente a cámara · Presentación · Fotografía</p>
+        <p>Actor de TV, presentador y periodista, modelo de marca y Mister Venezuela, afincado en Madrid. Creador de @foto.menico: pone la cámara, el carisma y la experiencia en eventos y books.</p>
+        <a href="https://www.instagram.com/soydomenico" target="_blank" rel="noopener">@soydomenico ↗</a>
+      </article>
+    </div>
   </section>
   <section id="sobre-mi" class="reveal">
     <p class="eyebrow">Sobre mí</p>

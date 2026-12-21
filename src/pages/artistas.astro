@@ -360,5 +360,17 @@ p{line-height:1.7}
 header{margin-top:16px}
 footer{padding:40px 0;gap:20px}
 @media(max-width:700px){.wrap{padding:0 18px}section{padding:48px 0}.card,.person{padding:22px}}
-</style></body>
+</style><style is:global>
+a,button,summary,select,input,textarea,label{cursor:pointer}
+header nav a{padding:.45rem .8rem;border-radius:999px;transition:background .3s,color .3s}
+header nav a.active{background:linear-gradient(120deg,var(--a),var(--b));color:#fff!important;font-weight:900}
+header nav a:hover{background:rgba(255,176,58,.18)}
+</style>
+<script>
+document.querySelectorAll('header nav a').forEach(a=>{
+  const href=a.getAttribute('href');
+  if(href===location.pathname || (href!=='/' && location.pathname.startsWith(href))) a.classList.add('active');
+});
+</script>
+</body>
 </html>

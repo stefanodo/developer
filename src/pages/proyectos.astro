@@ -279,7 +279,7 @@ p{text-wrap:pretty}
 (function(){
   const nav=document.querySelector('header nav');
   if(nav && !nav.querySelector('.nav-hint')){
-    const hint=document.createElement('span');hint.className='nav-hint';hint.textContent='›';
+    const hint=document.createElement('span');hint.className='nav-hint';hint.remove();
     nav.parentNode.insertBefore(hint,nav.nextSibling);
     // arrastrar para desplazar el menu
     let down=false,startX=0,startL=0;

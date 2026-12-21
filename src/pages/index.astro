@@ -76,20 +76,49 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:1.2re
 .reveal.on{opacity:1;transform:none}
 @media(max-width:760px){.about{grid-template-columns:1fr}nav{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== MODO DEMENTE DEL DISEÑO ===== */
+body{cursor:none}
+@media(pointer:coarse){body{cursor:auto}#cursor,#cursorRing{display:none}}
+#cursor{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--b);z-index:99;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen}
+#cursorRing{position:fixed;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,92,168,.8);z-index:99;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--b),var(--a),var(--c));z-index:100;width:0}
+.noise{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bigword{position:absolute;font-size:clamp(6rem,18vw,15rem);font-weight:900;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none;z-index:-1}
+.hero{position:relative}.hero .bigword{top:2rem;left:50%;transform:translateX(-50%) rotate(-3deg)}
+section{position:relative}
+h1 .word{display:inline-block;min-width:5ch}
+.terminal{max-width:720px;margin:3.2rem auto 0;text-align:left;background:rgba(8,10,24,.85);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.08),0 0 60px rgba(124,92,255,.25);backdrop-filter:blur(10px)}
+.term-bar{display:flex;gap:.5rem;align-items:center;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.82rem;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%}
+.term-body{padding:1.3rem 1.4rem;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.95rem;line-height:1.9;min-height:190px}
+.term-body .p{color:var(--b)}.term-body .ok{color:#3dff9e}.term-body .dim{color:var(--muted)}.term-body .pink{color:var(--c)}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--b);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.card{transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(0,229,255,.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.btn{position:relative}
+.marquee div{font-size:1.15rem}
+.eyebrow::before{content:'◆ '}
+.avatar{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+h2{max-width:16ch}
+.final h2{max-width:none}
 </style>
 </head>
 <body>
-<canvas id="net"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<div id="progress"></div><div id="cursor"></div><div id="cursorRing"></div><div class="noise"></div><canvas id="net"></canvas><div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap">
 <header>
   <div class="logo">STEFANO<span>.DEV</span></div>
   <nav><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <main>
-  <section class="hero">
+  <section class="hero"><div class="bigword">STEFANO</div>
     <img class="avatar" src="/foto.svg" alt="Stefano Dell’Olio Prada" width="150" height="150" />
     <div><span class="badge">⚡ Madrid · Disponible para proyectos</span></div>
-    <h1>Construyo productos digitales<br/>con <span class="grad">agentes de IA</span><br/>que venden.</h1>
+    <h1>Construyo productos digitales<br/>con <span class="grad word" id="scramble">agentes de IA</span><br/>que venden.</h1>
     <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, desarrollador frontend en <strong>Otto Group one.O</strong> y diseñador UX/UI con más de 10 años creando interfaces. Uno código, diseño e inteligencia artificial — agentes y MCP incluidos — para que tu negocio haga en minutos lo que antes llevaba días.</p>
     <div class="cta">
       <a class="btn btn-p" href="https://www.linkedin.com/in/stefanodellolioprada" target="_blank" rel="noopener">Hablemos en LinkedIn →</a>
@@ -101,7 +130,12 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:1.2re
       <div><strong>3</strong><span>idiomas: ES · IT · EN</span></div>
       <div><strong>24/7</strong><span>agentes trabajando por ti</span></div>
     </div>
-  </section>
+  
+    <div class="terminal" aria-label="Demo de agente de IA">
+      <div class="term-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;agente — stefano.dev</div>
+      <div class="term-body" id="term"></div>
+    </div>
+</section>
 </div>
 <div class="marquee"><div>{[...stack,...stack].map(s=><span>{s} ✦</span>)}</div></div>
 <div class="wrap">
@@ -170,6 +204,45 @@ if(d<130){x.strokeStyle=`rgba(124,92,255,${(1-d/130)*.35})`;x.beginPath();x.move
 requestAnimationFrame(loop)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// cursor + progreso
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let rx=innerWidth/2,ry=innerHeight/2;
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+const t=e.target.closest('a,.card,.chip');ring.style.width=t?'72px':'42px';ring.style.height=t?'72px':'42px';ring.style.borderColor=t?'rgba(0,229,255,.9)':'rgba(255,92,168,.8)'});
+(function rl(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(rl)})();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+// scramble hero
+const words=['agentes de IA','servidores MCP','interfaces vivas','automatización','experiencias web'];
+const el=document.getElementById('scramble'),chars='!<>-_\/[]{}—=+*^?#01';let wi=0;
+function scrambleTo(word){let frame=0;const from=el.textContent,len=Math.max(from.length,word.length);
+const iv=setInterval(()=>{let out='';for(let i=0;i<len;i++){if(frame/2>i)out+=word[i]||'';else out+=chars[Math.floor(Math.random()*chars.length)]}
+el.textContent=out;frame++;if(frame/2>=len){el.textContent=word;clearInterval(iv)}},34)}
+setInterval(()=>{wi=(wi+1)%words.length;scrambleTo(words[wi])},3400);
+// terminal agente
+const lines=[
+['p','$ agente --objetivo "vender más esta semana"'],
+['dim','▸ analizando reseñas de Google… 128 sin responder'],
+['ok','✓ 128 respuestas redactadas y revisadas'],
+['dim','▸ conectando MCP → CRM · correo · tienda'],
+['ok','✓ leads sincronizados · seguimiento programado'],
+['pink','⚡ resultado: 6,5 h ahorradas hoy. Tú, a crear.']];
+const term=document.getElementById('term');let li=0;
+function typeLine(){if(li>=lines.length){term.innerHTML+='<span class="p">$</span> <span class="caret"></span>';return}
+const[cls,text]=lines[li];const row=document.createElement('div');row.className=cls;term.appendChild(row);let i=0;
+const iv=setInterval(()=>{row.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(iv);li++;setTimeout(typeLine,420)}},cls==='p'?42:13)}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){typeLine();o.disconnect()}}).observe(term);
+// tilt 3D + spotlight
+document.querySelectorAll('.card').forEach(card=>{
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+card.style.transform=`perspective(900px) rotateX(${(0.5-py)*10}deg) rotateY(${(px-0.5)*12}deg) translateY(-6px)`;
+card.style.setProperty('--mx',px*100+'%');card.style.setProperty('--my',py*100+'%')});
+card.addEventListener('pointerleave',()=>card.style.transform='')});
+// botones magnéticos
+document.querySelectorAll('.btn').forEach(b=>{
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+b.addEventListener('pointerleave',()=>b.style.transform='')});
 </script>
 </body>
 </html>

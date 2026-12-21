@@ -1,0 +1,74 @@
+{
+  "redirects": [
+    {
+      "source": "/fotografia",
+      "destination": "/servicios/#fotografia",
+      "permanent": false
+    },
+    {
+      "source": "/video",
+      "destination": "/servicios/#video",
+      "permanent": false
+    },
+    {
+      "source": "/marketing",
+      "destination": "/servicios/#marketing",
+      "permanent": false
+    },
+    {
+      "source": "/eventos",
+      "destination": "/servicios/#eventos",
+      "permanent": false
+    },
+    {
+      "source": "/books",
+      "destination": "/servicios/#books",
+      "permanent": false
+    },
+    {
+      "source": "/podcasts",
+      "destination": "/servicios/#podcasts",
+      "permanent": false
+    },
+    {
+      "source": "/artistas",
+      "destination": "/servicios/#artistas",
+      "permanent": false
+    },
+    {
+      "source": "/fotografia/",
+      "destination": "/servicios/#fotografia",
+      "permanent": false
+    },
+    {
+      "source": "/video/",
+      "destination": "/servicios/#video",
+      "permanent": false
+    },
+    {
+      "source": "/marketing/",
+      "destination": "/servicios/#marketing",
+      "permanent": false
+    },
+    {
+      "source": "/eventos/",
+      "destination": "/servicios/#eventos",
+      "permanent": false
+    },
+    {
+      "source": "/books/",
+      "destination": "/servicios/#books",
+      "permanent": false
+    },
+    {
+      "source": "/podcasts/",
+      "destination": "/servicios/#podcasts",
+      "permanent": false
+    },
+    {
+      "source": "/artistas/",
+      "destination": "/servicios/#artistas",
+      "permanent": false
+    }
+  ]
+}

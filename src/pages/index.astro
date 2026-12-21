@@ -105,6 +105,41 @@ h1 .word{display:inline-block;min-width:5ch}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
 h2{max-width:16ch}
 .final h2{max-width:none}
+
+/* ===== REDISEÑO ASIMÉTRICO ===== */
+.hero{text-align:left;padding:4.5rem 0 3rem;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero .sub{margin:0}.hero .cta,.hero .stats{justify-content:flex-start}
+.hero h1{font-size:clamp(3rem,6.2vw,5.6rem)}
+.avatar{width:104px;height:104px;border:none;background:none;box-shadow:0 0 70px rgba(255,0,0,.45)}
+.terminal{margin:0;transform:rotate(1.6deg)}
+.terminal:hover{transform:rotate(0) scale(1.015)}
+.terminal{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.side{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;letter-spacing:.35em;font-size:.72rem;font-weight:800;color:var(--muted);z-index:3;text-transform:uppercase;white-space:nowrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.side{display:none}.terminal{transform:none}}
+.marquee{transform:rotate(-1.2deg) scale(1.02);background:linear-gradient(90deg,rgba(124,92,255,.16),rgba(0,229,255,.12),rgba(255,92,168,.16))}
+#servicios .grid{grid-template-columns:repeat(6,1fr)}
+#servicios .card:nth-child(1){grid-column:span 4;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(0,229,255,.08))}
+#servicios .card:nth-child(2){grid-column:span 2}
+#servicios .card:nth-child(3){grid-column:span 2}
+#servicios .card:nth-child(4){grid-column:span 2}
+#servicios .card:nth-child(5){grid-column:span 2}
+#servicios .card:nth-child(6){grid-column:span 6;background:linear-gradient(90deg,rgba(255,92,168,.16),rgba(124,92,255,.14))}
+@media(max-width:900px){#servicios .grid{grid-template-columns:1fr}#servicios .card{grid-column:span 1!important}}
+#proyectos .grid{grid-template-columns:repeat(2,1fr)}
+#proyectos .card:nth-child(even){transform:translateY(2.6rem)}
+#proyectos .card:nth-child(even):hover{transform:translateY(2.2rem)}
+@media(max-width:760px){#proyectos .grid{grid-template-columns:1fr}#proyectos .card:nth-child(even){transform:none}}
+section .eyebrow{font-size:.85rem}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.reveal .card{opacity:0;transform:translateY(34px)}
+.reveal.on .card{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.reveal.on .card:nth-child(2){transition-delay:.08s}.reveal.on .card:nth-child(3){transition-delay:.16s}
+.reveal.on .card:nth-child(4){transition-delay:.24s}.reveal.on .card:nth-child(5){transition-delay:.32s}
+.reveal.on .card:nth-child(6){transition-delay:.4s}
+#proyectos.reveal.on .card:nth-child(even){transform:translateY(2.6rem)}
+.chip:nth-child(odd){transform:rotate(-1.5deg)}.chip:nth-child(even){transform:rotate(1.2deg)}
+.chip:hover{transform:rotate(0) scale(1.08)}
+.final{text-align:left}.final .cta{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -115,7 +150,8 @@ h2{max-width:16ch}
   <nav><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <main>
-  <section class="hero">
+  <div class="side">Frontend · UX/UI · Agentes IA · MCP — Madrid</div>
+  <section class="hero"><div class="hero-left">
     <img class="avatar" src="/uxuimedia.svg" alt="uxui media" width="150" height="150" />
     <div><span class="badge">⚡ Madrid · Disponible para proyectos</span></div>
     <h1>Construyo productos digitales<br/>con <span class="grad word" id="scramble">agentes de IA</span><br/>que venden.</h1>
@@ -131,7 +167,7 @@ h2{max-width:16ch}
       <div><strong>24/7</strong><span>agentes trabajando por ti</span></div>
     </div>
   
-    <div class="terminal" aria-label="Demo de agente de IA">
+    </div><div class="terminal" aria-label="Demo de agente de IA">
       <div class="term-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;agente — stefano.dev</div>
       <div class="term-body" id="term"></div>
     </div>

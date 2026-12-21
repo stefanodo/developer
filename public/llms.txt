@@ -7,6 +7,7 @@
 - Domenico Dell Olio: fotografía, vídeo, podcasts y presentación; actor de TV, presentador y periodista, creador de @foto.menico. Instagram @soydomenico y @foto.menico.
 
 ## Servicios
+- Servicio destacado — Bodas y eventos grandes con equipo y drones: matrimonios y eventos de gran formato con red de colaboradores de confianza, equipos simultáneos de fotografía y vídeo y cobertura aérea con drones coordinada con operadores habilitados, solo donde la normativa y el lugar lo permiten. Stefano y Domenico centralizan dirección, producción y edición aunque el equipo se desplace. https://developer-iota-ten.vercel.app/eventos/
 - Fotografía para eventos en Madrid: https://developer-iota-ten.vercel.app/eventos/
 - Books de modelaje en Madrid: https://developer-iota-ten.vercel.app/books/
 - Vídeos para artistas: https://developer-iota-ten.vercel.app/artistas/

@@ -9,6 +9,7 @@ const services = [
   { icon:'07', title:'Fotografía para eventos', text:'Cobertura fotográfica de eventos corporativos, bodas, conciertos y celebraciones: dos miradas, mi hermano y yo, para no perder ni un instante. Entrega rápida y galería online lista para compartir.' },
   { icon:'08', title:'Books de modelaje', text:'Books profesionales para modelos y actores: sesión dirigida, estilismo visual, selección y retoque editorial. Tu carta de presentación para agencias y castings, lista para imprimir y para Instagram.' },
   { icon:'09', title:'Vídeos para artistas', text:'Videoclips, sesiones en directo, visualizers y contenido para redes de músicos y artistas: concepto, grabación multicámara y edición con ritmo de escenario.' },
+  { icon:'10', title:'Producción y dirección de podcasts', text:'Domenico produce y dirige podcasts de principio a fin: concepto, guion, grabación multicámara, sonido de estudio y clips para redes. Tu programa con acabado de televisión, listo para YouTube y Spotify.' },
 ];
 const projects = [
   { name:'Páginas de autor · Dr. Bianco', desc:'Dos landing pages de venta en Amazon con blog, SEO para Google/Bing/IA, captación de emails y política de privacidad RGPD.', url:'https://book-one-snowy.vercel.app', tag:'Astro · Vercel · SEO' },
@@ -158,6 +159,7 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
 
 /* ===== DÚO + AUDITORÍA ESTILOS ===== */
 #servicios .card:nth-child(7),#servicios .card:nth-child(8),#servicios .card:nth-child(9){grid-column:span 2}
+#servicios .card:nth-child(10){grid-column:span 6;background:linear-gradient(90deg,rgba(255,46,46,.18),rgba(255,176,58,.12))}
 @media(max-width:900px){#servicios .card{grid-column:span 1!important}}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .person{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
@@ -169,6 +171,15 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
 .person a:hover{color:var(--c)}
 @media(max-width:760px){.duo{grid-template-columns:1fr}}
 img{max-width:100%}
+
+/* ===== CINE ===== */
+.cinema{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:21/9}
+.cinema img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cinema:hover img{transform:scale(1.14)}
+.cinema::before,.cinema::after{content:'';position:absolute;left:0;right:0;height:7%;background:#000;z-index:2}
+.cinema::before{top:0}.cinema::after{bottom:0}
+.cinema figcaption{position:absolute;z-index:3;left:2rem;bottom:12%;font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:900;text-shadow:0 3px 24px rgba(0,0,0,.85);max-width:18ch;line-height:1.15}
+.noise{opacity:.09}
 </style>
 </head>
 <body>
@@ -215,8 +226,17 @@ img{max-width:100%}
       <figure><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=900&auto=format&fit=crop" alt="Producción de vídeo" loading="lazy"/><figcaption>Vídeos para artistas</figcaption></figure>
       <figure><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=900&auto=format&fit=crop" alt="Fotografía de estudio" loading="lazy"/><figcaption>Books de modelaje</figcaption></figure>
       <figure><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop" alt="Marketing digital y analítica" loading="lazy"/><figcaption>Eventos</figcaption></figure>
-      <figure><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=900&auto=format&fit=crop" alt="Edición de vídeo" loading="lazy"/><figcaption>Edición</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=900&auto=format&fit=crop" alt="Edición de vídeo" loading="lazy"/><figcaption>Cine</figcaption></figure>
     </div>
+  </section>
+  
+  <section class="reveal">
+    <p class="eyebrow">Cine y fotografía</p>
+    <h2>Amamos la luz, el encuadre y el montaje</h2>
+    <figure class="cinema" style="margin:0">
+      <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1600&auto=format&fit=crop" alt="Sala de cine" loading="lazy"/>
+      <figcaption>Cada proyecto, rodado como una película.</figcaption>
+    </figure>
   </section>
   <section id="proyectos" class="reveal">
     <p class="eyebrow">Proyectos recientes</p>
@@ -245,8 +265,8 @@ img{max-width:100%}
       <article class="person">
         <img src="/domenico.svg" alt="Domenico Dell Olio" width="96" height="96"/>
         <h3>Domenico Dell Olio</h3>
-        <p class="role">Fotografía · Vídeo · Frente a cámara</p>
-        <p>Actor de TV, presentador y periodista, modelo de marca para Pull&amp;Bear y Mister Venezuela, afincado en Madrid. Como creador de @foto.menico firma fotografía de estudio y de calle, videografía y marketing para empresas. Pone la cámara, el carisma y la experiencia en eventos y books.</p>
+        <p class="role">Fotografía · Vídeo · Podcasts · Frente a cámara</p>
+        <p>Actor de TV, presentador y periodista, modelo de marca para Pull&amp;Bear y Mister Venezuela, afincado en Madrid. Como creador de @foto.menico firma fotografía de estudio y de calle, videografía y marketing para empresas. Produce y dirige podcasts, y pone la cámara, el carisma y la experiencia en eventos y books.</p>
         <p><a href="https://www.instagram.com/soydomenico" target="_blank" rel="noopener">@soydomenico ↗</a> · <a href="https://www.instagram.com/foto.menico" target="_blank" rel="noopener">@foto.menico ↗</a></p>
       </article>
     </div>

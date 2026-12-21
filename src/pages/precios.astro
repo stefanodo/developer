@@ -337,4 +337,106 @@ document.querySelectorAll('header nav a').forEach(a=>{
   if(href===location.pathname || (href!=='/' && location.pathname.startsWith(href))) a.classList.add('active');
 });
 </script>
-<style is:global>header nav{gap:.35rem!important}header nav a{padding:.4rem .65rem!important}@media(max-width:700px){header nav{gap:.2rem!important;max-width:56vw}header nav a{padding:.35rem .5rem!important;font-size:.9rem}}</style><style is:global>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:1rem!important}header .logo{flex:0 0 auto}header nav{flex:1 1 auto;justify-content:center!important;display:flex!important}</style></body></html>
+<style is:global>header nav{gap:.35rem!important}header nav a{padding:.4rem .65rem!important}@media(max-width:700px){header nav{gap:.2rem!important;max-width:56vw}header nav a{padding:.35rem .5rem!important;font-size:.9rem}}</style><style is:global>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:1rem!important}header .logo{flex:0 0 auto}header nav{flex:1 1 auto;justify-content:center!important;display:flex!important}</style><script>
+const c=document.getElementById('net'),x=c.getContext('2d');let W,H,pts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;pts=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))}
+size();addEventListener('resize',size);
+let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){x.clearRect(0,0,W,H);
+for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+const d=Math.hypot(p.x-mx,p.y-my);if(d<140){p.x+=(p.x-mx)/d*.6;p.y+=(p.y-my)/d*.6}
+x.fillStyle='rgba(0,229,255,.8)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<130){x.strokeStyle=`rgba(124,92,255,${(1-d/130)*.35})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// cursor + progreso
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let rx=innerWidth/2,ry=innerHeight/2;
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+const t=e.target.closest('a,.card,.chip');ring.style.width=t?'72px':'42px';ring.style.height=t?'72px':'42px';ring.style.borderColor=t?'rgba(0,229,255,.9)':'rgba(255,92,168,.8)'});
+(function rl(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(rl)})();
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+// scramble hero
+const words=['vende','enamora','se comparte','llena tu local','crece'];
+const el=document.getElementById('scramble'),chars='!<>-_\/[]{}—=+*^?#01';let wi=0;
+function scrambleTo(word){let frame=0;const from=el.textContent,len=Math.max(from.length,word.length);
+const iv=setInterval(()=>{let out='';for(let i=0;i<len;i++){if(frame/2>i)out+=word[i]||'';else out+=chars[Math.floor(Math.random()*chars.length)]}
+el.textContent=out;frame++;if(frame/2>=len){el.textContent=word;clearInterval(iv)}},34)}
+setInterval(()=>{wi=(wi+1)%words.length;scrambleTo(words[wi])},3400);
+// terminal agente
+const lines=[
+['p','$ agente --objetivo "vender más esta semana"'],
+['dim','▸ analizando reseñas de Google… 128 sin responder'],
+['ok','✓ 128 respuestas redactadas y revisadas'],
+['dim','▸ conectando MCP → CRM · correo · tienda'],
+['ok','✓ leads sincronizados · seguimiento programado'],
+['pink','resultado: 6,5 h ahorradas hoy. Tú, a crear.']];
+const term=document.getElementById('term');let li=0;if(term){
+function typeLine(){if(li>=lines.length){term.innerHTML+='<span class="p">$</span> <span class="caret"></span>';return}
+const[cls,text]=lines[li];const row=document.createElement('div');row.className=cls;term.appendChild(row);let i=0;
+const iv=setInterval(()=>{row.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(iv);li++;setTimeout(typeLine,420)}},cls==='p'?42:13)}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){typeLine();o.disconnect()}}).observe(term);}
+// tilt 3D + spotlight
+document.querySelectorAll('.card').forEach(card=>{
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+card.style.transform=`perspective(900px) rotateX(${(0.5-py)*10}deg) rotateY(${(px-0.5)*12}deg) translateY(-6px)`;
+card.style.setProperty('--mx',px*100+'%');card.style.setProperty('--my',py*100+'%')});
+card.addEventListener('pointerleave',()=>card.style.transform='')});
+// botones magnéticos
+document.querySelectorAll('.btn').forEach(b=>{
+b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
+b.addEventListener('pointerleave',()=>b.style.transform='')});
+</script><script>
+(function(){
+  const root=document.documentElement;
+  const saved=localStorage.getItem('uxui-theme');
+  if(saved) root.dataset.theme=saved;
+  const header=document.querySelector('header');
+  const btn=document.createElement('button');
+  btn.className='theme-btn'; btn.type='button';
+  btn.setAttribute('aria-label','Cambiar modo claro u oscuro');
+  btn.textContent=root.dataset.theme==='light'?'☾':'☀';
+  btn.onclick=()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('uxui-theme',next);btn.textContent=next==='light'?'☾':'☀';};
+  header.appendChild(btn);
+  const top=document.createElement('a');top.href='#';
+  top.className='to-top'; top.type='button'; top.textContent='↑';
+  top.setAttribute('aria-label','Volver arriba');
+  top.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});document.documentElement.scrollTop=0;};
+  document.body.appendChild(top);
+  addEventListener('scroll',()=>top.classList.toggle('show',scrollY>600),{passive:true});
+})();
+</script><style is:global>
+/* menu flotante v2 + tema fiable */
+header nav{mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);padding:0 10px;cursor:grab}
+header nav:active{cursor:grabbing}
+.nav-hint{color:var(--b);font-weight:900;flex:0 0 auto;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(4px);opacity:1}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.card,.person,.includes li{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s}
+.card:hover,.person:hover{border-color:color-mix(in srgb,var(--b) 55%,transparent)}
+
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:1rem;flex:0 0 auto}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+</style><script>
+(function(){
+  const nav=document.querySelector('header nav');
+  if(nav && !nav.querySelector('.nav-hint')){
+    const hint=document.createElement('span');hint.className='nav-hint';hint.remove();
+    nav.parentNode.insertBefore(hint,nav.nextSibling);
+    // arrastrar para desplazar el menu
+    let down=false,startX=0,startL=0;
+    nav.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;startL=nav.scrollLeft;});
+    addEventListener('pointermove',e=>{if(down)nav.scrollLeft=startL-(e.clientX-startX);});
+    addEventListener('pointerup',()=>down=false);
+    // enlace activo
+    nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.style.color='var(--b)';});
+  }
+})();
+</script></body></html>

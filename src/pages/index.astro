@@ -663,5 +663,5 @@ document.querySelectorAll('header nav a').forEach(a=>{
   if(href===location.pathname || (href!=='/' && location.pathname.startsWith(href))) a.classList.add('active');
 });
 </script>
-</body>
+<style is:global>header nav{gap:.35rem!important}header nav a{padding:.4rem .65rem!important}@media(max-width:700px){header nav{gap:.2rem!important;max-width:56vw}header nav a{padding:.35rem .5rem!important;font-size:.9rem}}</style></body>
 </html>

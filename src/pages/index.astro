@@ -1,0 +1,175 @@
+---
+const services = [
+  { icon:'🤖', title:'Agentes de IA que trabajan por ti', text:'Diseño e integro agentes autónomos que investigan, redactan, responden reseñas, preparan informes y ejecutan flujos completos con supervisión humana. No chatbots de escaparate: sistemas que entregan resultados.' },
+  { icon:'🔌', title:'MCP · Model Context Protocol', text:'Conecto tus herramientas con la IA mediante servidores MCP: tu CRM, tu correo, tu base de datos o tu tienda hablando directamente con el modelo, con permisos y seguridad bajo control.' },
+  { icon:'⚛️', title:'Frontend de alto rendimiento', text:'React, Next.js, Astro y TypeScript para e-commerce y producto digital a escala internacional, como el trabajo que hago en Otto Group one.O. Rápido, accesible y medible.' },
+  { icon:'🎨', title:'UX/UI que vende', text:'Más de 10 años de diseño gráfico y dirección de arte aplicados a interfaces: investigación, sistemas de diseño y prototipos que convierten visitas en clientes.' },
+  { icon:'🛒', title:'Páginas que venden', text:'Landing pages premium con SEO técnico, captación de emails con doble opt-in y analítica: del diseño al despliegue en Vercel, listas para vender desde el día uno.' },
+  { icon:'🧠', title:'Automatización inteligente', text:'Flujos que eliminan el trabajo repetitivo de tu negocio: respuestas a reseñas de Google, presencia online, informes y seguimiento de clientes, con revisión humana siempre.' },
+];
+const projects = [
+  { name:'Páginas de autor · Dr. Bianco', desc:'Dos landing pages de venta en Amazon con blog, SEO para Google/Bing/IA, captación de emails y política de privacidad RGPD.', url:'https://book-one-snowy.vercel.app', tag:'Astro · Vercel · SEO' },
+  { name:'Manual Diagnóstico MDS IV', desc:'Página clínica premium enlazada con la anterior, portada original y formulario conectado a la misma lista.', url:'https://mdsiv.vercel.app', tag:'Astro · Buttondown' },
+  { name:'Lucciola D’Amore Wedding', desc:'Web trilingüe (IT/EN/ES) soft-luxury para wedding planner en Italia, con identidad de marca completa.', url:'https://boda-rose-xi.vercel.app', tag:'Astro · i18n · Branding' },
+  { name:'Novotik', desc:'Prototipos que controlan luces y dispositivos con ondas cerebrales: domótica y neurociencia unidas.', url:'https://www.linkedin.com/in/stefanodellolioprada', tag:'Neurotech · I+D' },
+];
+const stack = ['React','Next.js','Astro','TypeScript','JavaScript','GraphQL','Tailwind CSS','Node.js','MCP','Agentes IA','Figma','Storybook','Vercel','GitHub','SEO técnico','Accesibilidad'];
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stefano Dell’Olio Prada · Frontend Developer & AI Agents</title>
+<meta name="description" content="Desarrollador frontend y diseñador UX/UI en Madrid. Agentes de IA, MCP, React, Next.js y páginas que venden." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+<style>
+:root{--bg:#05060f;--ink:#eef0ff;--muted:#9aa3c7;--a:#7c5cff;--b:#00e5ff;--c:#ff5ca8;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+#net{position:fixed;inset:0;z-index:0;opacity:.55}
+.glow{position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(120px);opacity:.35;z-index:0;pointer-events:none}
+.g1{background:var(--a);top:-25vmax;left:-15vmax}.g2{background:var(--b);bottom:-30vmax;right:-15vmax;opacity:.22}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1140px;margin:auto;padding:0 1.4rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0}
+.logo{font-weight:900;letter-spacing:.04em}.logo span{background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);text-decoration:none;margin-left:1.4rem;font-weight:600}nav a:hover{color:#fff}
+.hero{padding:5.5rem 0 4rem;text-align:center}
+.avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--b),var(--a),var(--c)) border-box;box-shadow:0 0 60px rgba(124,92,255,.55)}
+.badge{display:inline-block;margin:1.4rem 0 0;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;color:var(--b);font-weight:700;font-size:.85rem;background:var(--card)}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.02;margin:1.2rem 0;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,var(--b),var(--a),var(--c),var(--b));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:220% 0}}
+.sub{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:760px;margin:auto;line-height:1.65}
+.cta{margin-top:2.4rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:1rem 1.9rem;border-radius:999px;font-weight:800;text-decoration:none;transition:.25s}
+.btn-p{background:linear-gradient(90deg,var(--a),var(--c));color:#fff;box-shadow:0 12px 40px rgba(124,92,255,.45)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(255,92,168,.5)}
+.btn-g{border:1px solid var(--line);color:var(--ink);background:var(--card)}.btn-g:hover{border-color:var(--b)}
+.stats{display:flex;gap:2.6rem;justify-content:center;flex-wrap:wrap;margin-top:3.4rem}
+.stats div{text-align:center}.stats strong{font-size:2rem;display:block}.stats span{color:var(--muted);font-size:.9rem}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:1rem 0;margin:2rem 0;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;gap:2.6rem;width:max-content;animation:scroll 26s linear infinite;font-weight:800;color:var(--muted);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:4.2rem 0}
+.eyebrow{color:var(--b);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:.6rem 0 2.2rem;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.8rem;backdrop-filter:blur(8px);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.5);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card .ic{font-size:2rem}.card h3{margin:.9rem 0 .6rem;font-size:1.25rem}.card p{color:var(--muted);line-height:1.65;margin:0}
+a.card{text-decoration:none;color:inherit;display:block}
+.tag{display:inline-block;margin-top:1.1rem;color:var(--b);font-weight:700;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:700}
+.chip:hover{border-color:var(--c);color:#fff}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
+.about p{color:var(--muted);line-height:1.8;font-size:1.05rem}
+.timeline{border-left:2px solid var(--line);padding-left:1.6rem;display:grid;gap:1.8rem}
+.timeline div{position:relative}.timeline div::before{content:'';position:absolute;left:-2.05rem;top:.35rem;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--c))}
+.timeline strong{display:block}.timeline span{color:var(--muted)}
+.final{text-align:center;padding:5.5rem 0}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer a{color:var(--ink);text-decoration:none;font-weight:700;margin-left:1.2rem}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){.about{grid-template-columns:1fr}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+<header>
+  <div class="logo">STEFANO<span>.DEV</span></div>
+  <nav><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <img class="avatar" src="/foto.svg" alt="Stefano Dell’Olio Prada" width="150" height="150" />
+    <div><span class="badge">⚡ Madrid · Disponible para proyectos</span></div>
+    <h1>Construyo productos digitales<br/>con <span class="grad">agentes de IA</span><br/>que venden.</h1>
+    <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, desarrollador frontend en <strong>Otto Group one.O</strong> y diseñador UX/UI con más de 10 años creando interfaces. Uno código, diseño e inteligencia artificial — agentes y MCP incluidos — para que tu negocio haga en minutos lo que antes llevaba días.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://www.linkedin.com/in/stefanodellolioprada" target="_blank" rel="noopener">Hablemos en LinkedIn →</a>
+      <a class="btn btn-g" href="#proyectos">Ver proyectos</a>
+    </div>
+    <div class="stats">
+      <div><strong>10+</strong><span>años de diseño y código</span></div>
+      <div><strong>8 mil</strong><span>seguidores en LinkedIn</span></div>
+      <div><strong>3</strong><span>idiomas: ES · IT · EN</span></div>
+      <div><strong>24/7</strong><span>agentes trabajando por ti</span></div>
+    </div>
+  </section>
+</div>
+<div class="marquee"><div>{[...stack,...stack].map(s=><span>{s} ✦</span>)}</div></div>
+<div class="wrap">
+  <section id="servicios" class="reveal">
+    <p class="eyebrow">Servicios</p>
+    <h2>Lo que puedo hacer por tu negocio</h2>
+    <div class="grid">
+      {services.map(s=>(<article class="card"><div class="ic">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p></article>))}
+    </div>
+  </section>
+  <section id="proyectos" class="reveal">
+    <p class="eyebrow">Proyectos recientes</p>
+    <h2>Trabajo real, en producción</h2>
+    <div class="grid">
+      {projects.map(p=>(<a class="card" href={p.url} target="_blank" rel="noopener"><h3>{p.name} ↗</h3><p>{p.desc}</p><span class="tag">{p.tag}</span></a>))}
+    </div>
+  </section>
+  <section class="reveal">
+    <p class="eyebrow">Stack</p>
+    <h2>Herramientas de cada día</h2>
+    <div class="chips">{stack.map(s=><span class="chip">{s}</span>)}</div>
+  </section>
+  <section id="sobre-mi" class="reveal">
+    <p class="eyebrow">Sobre mí</p>
+    <h2>Mitad venezolano, mitad italiano,<br/>100% constructor digital</h2>
+    <div class="about">
+      <div>
+        <p>Nací en Caracas y vivo en Madrid. Empecé en las artes gráficas y la dirección de arte — apps como DreamsGen y BrainEka, consultoría UX/UI para compañías como Acciona Service — y evolucioné hacia el desarrollo frontend de e-commerce internacional.</p>
+        <p>Hoy combino ese ojo de diseñador con ingeniería moderna y con lo último en IA aplicada: agentes autónomos, servidores MCP y automatizaciones que ya están trabajando en proyectos reales, desde páginas de autor con captación de emails hasta webs trilingües para clientes en Italia.</p>
+        <p>Mi obsesión: que la tecnología se note en los resultados, no en la complejidad.</p>
+      </div>
+      <div class="timeline">
+        <div><strong>Frontend Developer · Otto Group one.O</strong><span>Madrid · e-commerce internacional, React y GraphQL</span></div>
+        <div><strong>Consultor UX/UI</strong><span>Acciona Service, Hasten Group y clientes propios</span></div>
+        <div><strong>Dirección de arte · Alquimica Quimerica</strong><span>Apps DreamsGen y BrainEka en iOS y Android</span></div>
+        <div><strong>Formación continua</strong><span>Interaction Design Foundation, React Pro, ingeniería de software e IA</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="contacto" class="final reveal">
+    <p class="eyebrow">Contacto</p>
+    <h2>¿Tienes un proyecto en mente?<br/><span class="grad">Hagámoslo realidad.</span></h2>
+    <div class="cta">
+      <a class="btn btn-p" href="https://www.linkedin.com/in/stefanodellolioprada" target="_blank" rel="noopener">Escríbeme en LinkedIn</a>
+      <a class="btn btn-g" href="https://github.com/stefanodo" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-g" href="https://www.instagram.com/stefanododev" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© 2026 Stefano Dell’Olio Prada · Madrid</span>
+  <span><a href="https://www.linkedin.com/in/stefanodellolioprada">LinkedIn</a><a href="https://github.com/stefanodo">GitHub</a><a href="https://www.instagram.com/stefanododev">Instagram</a></span>
+</footer>
+</div>
+<script>
+const c=document.getElementById('net'),x=c.getContext('2d');let W,H,pts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;pts=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}))}
+size();addEventListener('resize',size);
+let mx=-999,my=-999;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+(function loop(){x.clearRect(0,0,W,H);
+for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+const d=Math.hypot(p.x-mx,p.y-my);if(d<140){p.x+=(p.x-mx)/d*.6;p.y+=(p.y-my)/d*.6}
+x.fillStyle='rgba(0,229,255,.8)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+if(d<130){x.strokeStyle=`rgba(124,92,255,${(1-d/130)*.35})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

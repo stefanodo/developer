@@ -364,4 +364,14 @@ document.querySelectorAll('header nav a').forEach(a=>{
   if(href===location.pathname || (href!=='/' && location.pathname.startsWith(href))) a.classList.add('active');
 });
 </script>
-<style is:global>header nav{gap:.35rem!important}header nav a{padding:.4rem .65rem!important}@media(max-width:700px){header nav{gap:.2rem!important;max-width:56vw}header nav a{padding:.35rem .5rem!important;font-size:.9rem}}</style><style is:global>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:1rem!important}header .logo{flex:0 0 auto}header nav{flex:1 1 auto;justify-content:center!important;display:flex!important}</style><style is:global>.sub{margin-left:0!important;margin-right:auto!important}</style></body></html>
+<style is:global>header nav{gap:.35rem!important}header nav a{padding:.4rem .65rem!important}@media(max-width:700px){header nav{gap:.2rem!important;max-width:56vw}header nav a{padding:.35rem .5rem!important;font-size:.9rem}}</style><style is:global>header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:1rem!important}header .logo{flex:0 0 auto}header nav{flex:1 1 auto;justify-content:center!important;display:flex!important}</style><style is:global>.sub{margin-left:0!important;margin-right:auto!important}</style><style is:global>
+/* apetecible: navbar gallery + bento + dark premium */
+header{backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+header nav a{font-weight:700;letter-spacing:.01em}
+.grid{align-items:stretch}
+.card{border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.card:hover{border-color:rgba(255,176,58,.55)}
+section{scroll-margin-top:110px}
+::selection{background:var(--b);color:#111}
+html{scroll-behavior:smooth}
+</style></body></html>

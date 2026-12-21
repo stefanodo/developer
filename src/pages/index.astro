@@ -232,6 +232,12 @@ html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
 @media(max-width:700px){header{top:10px;padding:.6rem .9rem}header nav{max-width:48vw;gap:.85rem;font-size:.92rem}}
 
 .featured .cover img{object-position:20% center}
+
+.banner{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;border:1px solid var(--line);border-radius:26px;padding:2rem;background:linear-gradient(120deg,rgba(255,176,58,.12),rgba(255,46,46,.07))}
+.banner .stars{color:var(--b);letter-spacing:.35em;font-size:1.1rem}
+.banner blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;line-height:1.65}
+.banner blockquote footer{color:var(--muted);margin-top:.8rem;font-size:.92rem}
+@media(max-width:820px){.banner{grid-template-columns:1fr}}
 </style>
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script></head>
 <body>
@@ -304,6 +310,42 @@ html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
         <div class="cta" style="justify-content:flex-start">
           <a class="btn btn-p" href="https://www.instagram.com/reel/DhB1ejXBkq6/" target="_blank" rel="noopener">Ver el reel</a>
           <a class="btn btn-g" href="/servicios/#podcasts">Producir mi podcast</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="reveal">
+    <div class="banner">
+      <div>
+        <p class="eyebrow">Nuevo servicio · Reputación en Google</p>
+        <h2 style="margin-top:0">Tus reseñas de Google, respondidas como se merece tu local</h2>
+        <p class="sub" style="margin:0">La actividad olvidada por casi todo dueño de local: reseñas sin responder que espantan clientes cada semana. Nosotros las respondemos todas, con tu tono y criterio humano, y limpiamos las atrasadas. Tú a tu negocio; tu reputación, a nosotros.</p>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn btn-p" href="/contacto/">Quiero mis reseñas al día</a>
+          <a class="btn btn-g" href="/precios/">Ver paquetes</a>
+        </div>
+      </div>
+      <blockquote>
+        <span class="stars">★★★★★</span>
+        <p>«Gracias por vuestra visita y por contar vuestra experiencia. Nos alegra que el servicio y la cocina estuvieran a la altura; os esperamos pronto de nuevo en casa.»</p>
+        <footer>Ejemplo de respuesta redactada por uxui media</footer>
+      </blockquote>
+    </div>
+  </section>
+  <section class="reveal">
+    <div class="banner">
+      <a class="cover" href="https://www.instagram.com/reel/DhB1ejXBkq6/" target="_blank" rel="noopener" aria-label="Ver muestra del podcast" style="position:relative;border-radius:20px;overflow:hidden;display:block">
+        <img src="/podcast-destacado.svg" alt="Muestra del podcast producido por Domenico" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;object-position:20% center;display:block"/>
+        <span class="play"><span>▶</span></span>
+      </a>
+      <div>
+        <p class="eyebrow">Capitaliza tu voz · Podcasts</p>
+        <h2 style="margin-top:0">Tu podcast, producido como un programa de televisión</h2>
+        <p class="sub" style="margin:0">Domenico produce y dirige: concepto, guion, presentación, multicámara y clips para redes. Tú traes la idea o tu marca; nosotros ponemos el plató, el ritmo y la audiencia. Mira la muestra y escucha el nivel.</p>
+        <div class="cta" style="justify-content:flex-start">
+          <a class="btn btn-p" href="https://www.instagram.com/reel/DhB1ejXBkq6/" target="_blank" rel="noopener">Ver la muestra</a>
+          <a class="btn btn-g" href="/contacto/">Producir mi podcast</a>
         </div>
       </div>
     </div>

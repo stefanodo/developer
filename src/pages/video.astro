@@ -175,6 +175,26 @@ img{max-width:100%}
 .proj{height:100%}
 .reveal.on .proj-grid .card{transform:none}
 .volver-home{margin:1.6rem 0 0;font-weight:800}.volver-home a{color:var(--b);text-decoration:none}.volver-home a:hover{text-decoration:underline}
+
+/* ux upgrade: menu flotante, tema, centrados */
+header{position:sticky;top:14px;z-index:60;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.2rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+header nav{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap;max-width:62vw}
+header nav::-webkit-scrollbar{display:none}
+header nav a{flex:0 0 auto}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:1rem;flex:0 0 auto;transition:transform .3s}
+.theme-btn:hover{transform:rotate(20deg) scale(1.08)}
+html[data-theme="light"]{--bg:#faf6ef;--ink:#191410;--muted:#5d554c;--card:rgba(20,14,8,.05);--line:rgba(20,14,8,.14)}
+html[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="light"] .noise{opacity:.25}
+html[data-theme="light"] header{box-shadow:0 18px 50px rgba(90,60,20,.18)}
+.proj img,.gallery img,.cinema img,.featured .cover img{object-position:center center}
+.cinema{aspect-ratio:21/9}
+.cinema img{height:100%}
+.gallery figure{aspect-ratio:4/3}
+.gallery img{height:100%}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:700px){header{top:10px;padding:.6rem .9rem}header nav{max-width:48vw;gap:.85rem;font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -198,4 +218,25 @@ img{max-width:100%}
 .includes li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.4rem;font-weight:700;line-height:1.5}
 .includes li::before{content:'— ';color:var(--b);font-weight:900}</style>
 <script>addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});</script>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const saved=localStorage.getItem('uxui-theme');
+  if(saved) root.dataset.theme=saved;
+  const header=document.querySelector('header');
+  const btn=document.createElement('button');
+  btn.className='theme-btn'; btn.type='button';
+  btn.setAttribute('aria-label','Cambiar modo claro u oscuro');
+  btn.textContent=root.dataset.theme==='light'?'☾':'☀';
+  btn.onclick=()=>{const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('uxui-theme',next);btn.textContent=next==='light'?'☾':'☀';};
+  header.appendChild(btn);
+  const top=document.createElement('button');
+  top.className='to-top'; top.type='button'; top.textContent='↑';
+  top.setAttribute('aria-label','Volver arriba');
+  top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+  document.body.appendChild(top);
+  addEventListener('scroll',()=>top.classList.toggle('show',scrollY>600),{passive:true});
+})();
+</script>
 </body></html>

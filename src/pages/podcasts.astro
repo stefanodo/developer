@@ -165,6 +165,16 @@ img{max-width:100%}
 .proj-grid{gap:1.4rem;align-items:start}
 .proj{height:100%}
 .reveal.on .proj-grid .card{transform:none}
+
+/* destacado podcast */
+.featured{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.6rem;align-items:center;background:linear-gradient(135deg,rgba(255,46,46,.16),rgba(255,176,58,.08));border:1px solid var(--line);border-radius:28px;padding:2.2rem}
+.featured .cover{position:relative;border-radius:22px;overflow:hidden}
+.featured .cover img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:transform .8s}
+.featured:hover .cover img{transform:scale(1.06)}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:84px;height:84px;border-radius:50%;background:rgba(255,0,0,.92);display:grid;place-items:center;font-size:1.8rem;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:transform .3s}
+.featured:hover .play span{transform:scale(1.12)}
+@media(max-width:800px){.featured{grid-template-columns:1fr}}
 </style>
 </head>
 <body>

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script data-uxui-theme-init>try{var t=localStorage.getItem('uxui-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Nosotros · uxui media — Stefano y Domenico Dell’Olio</title>
 <meta name="description" content="Marketing digital, fotografía y vídeo en Madrid. Contenido que vende, webs premium y agentes de IA para negocios locales y marcas." />
-<link rel="icon" href="/uxuimedia.svg" /><text y='.9em' font-size='90'>⚡</text></svg>" />
+<link rel="icon" href="/uxuimedia.svg" />
 <style>
 :root{--bg:#05060f;--ink:#eef0ff;--muted:#9aa3c7;--a:#7c5cff;--b:#00e5ff;--c:#ff5ca8;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -178,6 +179,10 @@ html[data-theme="light"]{--bg:#faf6ef;--ink:#191410;--muted:#5d554c;--card:rgba(
 html[data-theme="light"] body{background:var(--bg);color:var(--ink)}
 html[data-theme="light"] .noise{opacity:.25}
 html[data-theme="light"] header{box-shadow:0 18px 50px rgba(90,60,20,.18)}
+/* light-mode contrast */
+html[data-theme="light"] nav a:hover,html[data-theme="light"] .chip:hover{color:#191410}
+html[data-theme="light"] .badge,html[data-theme="light"] .eyebrow,html[data-theme="light"] .tag,html[data-theme="light"] .person .role{color:#b45309}
+html[data-theme="light"] .marquee{background:rgba(20,14,8,.04)}
 .proj img,.gallery img,.cinema img,.featured .cover img{object-position:center center}
 .cinema{aspect-ratio:21/9}
 .cinema img{height:100%}
@@ -308,6 +313,38 @@ addEventListener('scroll',()=>{const h=document.documentElement;document.getElem
   top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
   document.body.appendChild(top);
   addEventListener('scroll',()=>top.classList.toggle('show',scrollY>600),{passive:true});
+})();
+</script>
+<style is:global>
+/* menu flotante v2 + tema fiable */
+header nav{mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);padding:0 10px;cursor:grab}
+header nav:active{cursor:grabbing}
+.nav-hint{color:var(--b);font-weight:900;flex:0 0 auto;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(4px);opacity:1}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+h1,h2{text-wrap:balance}
+p{text-wrap:pretty}
+.card,.person,.includes li{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s}
+.card:hover,.person:hover{border-color:color-mix(in srgb,var(--b) 55%,transparent)}
+
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;width:42px;height:42px;cursor:pointer;font-size:1rem;flex:0 0 auto}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:70;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.35s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+</style>
+<script>
+(function(){
+  const nav=document.querySelector('header nav');
+  if(nav && !nav.querySelector('.nav-hint')){
+    const hint=document.createElement('span');hint.className='nav-hint';hint.textContent='›';
+    nav.parentNode.insertBefore(hint,nav.nextSibling);
+    // arrastrar para desplazar el menu
+    let down=false,startX=0,startL=0;
+    nav.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;startL=nav.scrollLeft;});
+    addEventListener('pointermove',e=>{if(down)nav.scrollLeft=startL-(e.clientX-startX);});
+    addEventListener('pointerup',()=>down=false);
+    // enlace activo
+    nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.style.color='var(--b)';});
+  }
 })();
 </script>
 </body>

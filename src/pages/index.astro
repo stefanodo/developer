@@ -1,11 +1,11 @@
 ---
 const services = [
-  { icon:'🤖', title:'Agentes de IA que trabajan por ti', text:'Diseño e integro agentes autónomos que investigan, redactan, responden reseñas, preparan informes y ejecutan flujos completos con supervisión humana. No chatbots de escaparate: sistemas que entregan resultados.' },
-  { icon:'🔌', title:'MCP · Model Context Protocol', text:'Conecto tus herramientas con la IA mediante servidores MCP: tu CRM, tu correo, tu base de datos o tu tienda hablando directamente con el modelo, con permisos y seguridad bajo control.' },
-  { icon:'⚛️', title:'Frontend de alto rendimiento', text:'React, Next.js, Astro y TypeScript para e-commerce y producto digital a escala internacional, como el trabajo que hago en Otto Group one.O. Rápido, accesible y medible.' },
-  { icon:'🎨', title:'UX/UI que vende', text:'Más de 10 años de diseño gráfico y dirección de arte aplicados a interfaces: investigación, sistemas de diseño y prototipos que convierten visitas en clientes.' },
-  { icon:'🛒', title:'Páginas que venden', text:'Landing pages premium con SEO técnico, captación de emails con doble opt-in y analítica: del diseño al despliegue en Vercel, listas para vender desde el día uno.' },
-  { icon:'🧠', title:'Automatización inteligente', text:'Flujos que eliminan el trabajo repetitivo de tu negocio: respuestas a reseñas de Google, presencia online, informes y seguimiento de clientes, con revisión humana siempre.' },
+  { icon:'📸', title:'Fotografía que vende tu marca', text:'Sesiones de producto, gastronomía, retrato corporativo y lifestyle con dirección de arte: imágenes pensadas para tu web, tu tienda y tus redes, no fotos de relleno.' },
+  { icon:'🎬', title:'Vídeo y reels que paran el scroll', text:'Grabación y edición de vídeo corto para Instagram, TikTok y YouTube: guion, ritmo, subtítulos y portada. Contenido que la gente ve hasta el final y comparte.' },
+  { icon:'📣', title:'Marketing digital con estrategia', text:'Campañas y contenido con objetivo: captar clientes, llenar reservas o vender producto. Medimos, aprendemos y ajustamos cada semana.' },
+  { icon:'🤖', title:'IA y agentes a tu servicio', text:'Automatizo lo repetitivo —respuestas a reseñas, seguimiento de leads, informes— con agentes de IA y MCP, para que tu equipo se dedique a crear y vender.' },
+  { icon:'🎨', title:'Branding y diseño UX/UI', text:'Identidades visuales y webs premium con más de 10 años de dirección de arte: tu marca reconocible en cada foto, vídeo y página.' },
+  { icon:'🛒', title:'Webs y tiendas que convierten', text:'Páginas rápidas con SEO, captación de emails y analítica, diseñadas como una campaña: cada sección empuja a la acción.' },
 ];
 const projects = [
   { name:'Páginas de autor · Dr. Bianco', desc:'Dos landing pages de venta en Amazon con blog, SEO para Google/Bing/IA, captación de emails y política de privacidad RGPD.', url:'https://book-one-snowy.vercel.app', tag:'Astro · Vercel · SEO' },
@@ -13,15 +13,15 @@ const projects = [
   { name:'Lucciola D’Amore Wedding', desc:'Web trilingüe (IT/EN/ES) soft-luxury para wedding planner en Italia, con identidad de marca completa.', url:'https://boda-rose-xi.vercel.app', tag:'Astro · i18n · Branding' },
   { name:'Novotik', desc:'Prototipos que controlan luces y dispositivos con ondas cerebrales: domótica y neurociencia unidas.', url:'https://www.linkedin.com/in/stefanodellolioprada', tag:'Neurotech · I+D' },
 ];
-const stack = ['React','Next.js','Astro','TypeScript','JavaScript','GraphQL','Tailwind CSS','Node.js','MCP','Agentes IA','Figma','Storybook','Vercel','GitHub','SEO técnico','Accesibilidad'];
+const stack = ['Fotografía','Vídeo & Reels','Dirección de arte','Social Media','Meta Ads','Google Ads','SEO','Branding','UX/UI','React & Astro','Agentes IA','MCP','Edición de vídeo','Copywriting'];
 ---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Stefano Dell’Olio Prada · Frontend Developer & AI Agents</title>
-<meta name="description" content="Desarrollador frontend y diseñador UX/UI en Madrid. Agentes de IA, MCP, React, Next.js y páginas que venden." />
+<title>uxui media · Stefano Dell’Olio Prada — Marketing digital, fotografía y vídeo</title>
+<meta name="description" content="Marketing digital, fotografía y vídeo en Madrid. Contenido que vende, webs premium y agentes de IA para negocios locales y marcas." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 <style>
 :root{--bg:#05060f;--ink:#eef0ff;--muted:#9aa3c7;--a:#7c5cff;--b:#00e5ff;--c:#ff5ca8;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1)}
@@ -140,22 +140,34 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
 .chip:nth-child(odd){transform:rotate(-1.5deg)}.chip:nth-child(even){transform:rotate(1.2deg)}
 .chip:hover{transform:rotate(0) scale(1.08)}
 .final{text-align:left}.final .cta{justify-content:flex-start}
+
+/* ===== UXUI MEDIA · MARKETING ===== */
+:root{--a:#ff2e2e;--b:#ffb03a;--c:#ff5ca8}
+.hero{grid-template-columns:1fr;max-width:900px}
+#net{opacity:.16}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.gallery figure{margin:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4}
+.gallery figure:nth-child(2),.gallery figure:nth-child(4){transform:translateY(2.2rem)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1);display:block}
+.gallery figure:hover img{transform:scale(1.12) rotate(1deg)}
+.gallery figcaption{position:absolute;left:1rem;bottom:1rem;font-weight:900;text-shadow:0 2px 18px rgba(0,0,0,.8);font-size:1.05rem}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery figure:nth-child(2),.gallery figure:nth-child(4){transform:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div><div id="cursor"></div><div id="cursorRing"></div><div class="noise"></div><canvas id="net"></canvas><div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap">
 <header>
-  <div class="logo">STEFANO<span>.DEV</span></div>
+  <div class="logo">UXUI<span>MEDIA</span></div>
   <nav><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
 </header>
 <main>
-  <div class="side">Frontend · UX/UI · Agentes IA · MCP — Madrid</div>
+  <div class="side">Marketing · Fotografía · Vídeo — Madrid</div>
   <section class="hero"><div class="hero-left">
     <img class="avatar" src="/uxuimedia.svg" alt="uxui media" width="150" height="150" />
-    <div><span class="badge">⚡ Madrid · Disponible para proyectos</span></div>
-    <h1>Construyo productos digitales<br/>con <span class="grad word" id="scramble">agentes de IA</span><br/>que venden.</h1>
-    <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, desarrollador frontend en <strong>Otto Group one.O</strong> y diseñador UX/UI con más de 10 años creando interfaces. Uno código, diseño e inteligencia artificial — agentes y MCP incluidos — para que tu negocio haga en minutos lo que antes llevaba días.</p>
+    <div><span class="badge">📍 Madrid · Disponible para proyectos</span></div>
+    <h1>Contenido que<br/>se ve, se siente<br/>y <span class="grad word" id="scramble">vende</span>.</h1>
+    <p class="sub">Soy <strong>Stefano Dell’Olio Prada</strong>, la persona detrás de <strong>uxui media</strong>: marketing digital, fotografía y vídeo con dirección de arte, webs premium y agentes de IA que trabajan por tu negocio mientras tú creas.</p>
     <div class="cta">
       <a class="btn btn-p" href="https://www.linkedin.com/in/stefanodellolioprada" target="_blank" rel="noopener">Hablemos en LinkedIn →</a>
       <a class="btn btn-g" href="#proyectos">Ver proyectos</a>
@@ -164,14 +176,10 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
       <div><strong>10+</strong><span>años de diseño y código</span></div>
       <div><strong>8 mil</strong><span>seguidores en LinkedIn</span></div>
       <div><strong>3</strong><span>idiomas: ES · IT · EN</span></div>
-      <div><strong>24/7</strong><span>agentes trabajando por ti</span></div>
+      <div><strong>24/7</strong><span>tu marca trabajando por ti</span></div>
     </div>
   
-    </div><div class="terminal" aria-label="Demo de agente de IA">
-      <div class="term-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>&nbsp;agente — stefano.dev</div>
-      <div class="term-body" id="term"></div>
-    </div>
-</section>
+    </div></section>
 </div>
 <div class="marquee"><div>{[...stack,...stack].map(s=><span>{s} ✦</span>)}</div></div>
 <div class="wrap">
@@ -180,6 +188,17 @@ h2{font-size:clamp(2.2rem,5vw,3.6rem)}
     <h2>Lo que puedo hacer por tu negocio</h2>
     <div class="grid">
       {services.map(s=>(<article class="card"><div class="ic">{s.icon}</div><h3>{s.title}</h3><p>{s.text}</p></article>))}
+    </div>
+  </section>
+  
+  <section class="reveal">
+    <p class="eyebrow">Portfolio visual</p>
+    <h2>Foto y vídeo con intención</h2>
+    <div class="gallery">
+      <figure><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=900&auto=format&fit=crop" alt="Producción de vídeo" loading="lazy"/><figcaption>Vídeo</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?q=80&w=900&auto=format&fit=crop" alt="Fotografía de estudio" loading="lazy"/><figcaption>Fotografía</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop" alt="Marketing digital y analítica" loading="lazy"/><figcaption>Marketing</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=900&auto=format&fit=crop" alt="Edición de vídeo" loading="lazy"/><figcaption>Edición</figcaption></figure>
     </div>
   </section>
   <section id="proyectos" class="reveal">
@@ -249,7 +268,7 @@ const t=e.target.closest('a,.card,.chip');ring.style.width=t?'72px':'42px';ring.
 (function rl(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(rl)})();
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 // scramble hero
-const words=['agentes de IA','servidores MCP','interfaces vivas','automatización','experiencias web'];
+const words=['vende','enamora','se comparte','llena tu local','crece'];
 const el=document.getElementById('scramble'),chars='!<>-_\/[]{}—=+*^?#01';let wi=0;
 function scrambleTo(word){let frame=0;const from=el.textContent,len=Math.max(from.length,word.length);
 const iv=setInterval(()=>{let out='';for(let i=0;i<len;i++){if(frame/2>i)out+=word[i]||'';else out+=chars[Math.floor(Math.random()*chars.length)]}
@@ -263,11 +282,11 @@ const lines=[
 ['dim','▸ conectando MCP → CRM · correo · tienda'],
 ['ok','✓ leads sincronizados · seguimiento programado'],
 ['pink','⚡ resultado: 6,5 h ahorradas hoy. Tú, a crear.']];
-const term=document.getElementById('term');let li=0;
+const term=document.getElementById('term');let li=0;if(term){
 function typeLine(){if(li>=lines.length){term.innerHTML+='<span class="p">$</span> <span class="caret"></span>';return}
 const[cls,text]=lines[li];const row=document.createElement('div');row.className=cls;term.appendChild(row);let i=0;
 const iv=setInterval(()=>{row.textContent=text.slice(0,++i);if(i>=text.length){clearInterval(iv);li++;setTimeout(typeLine,420)}},cls==='p'?42:13)}
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){typeLine();o.disconnect()}}).observe(term);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){typeLine();o.disconnect()}}).observe(term);}
 // tilt 3D + spotlight
 document.querySelectorAll('.card').forEach(card=>{
 card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;

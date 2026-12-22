@@ -131,5 +131,18 @@ header nav a.active{font-weight:700}
 }
 </style><script>
 (function(){var els=document.querySelectorAll('.reveal:not(.on)');if(!els.length)return;if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('on')})},1600)})();
-</script></body>
+</script><style is:global>
+/* reactbits aceternity motion: metal liquido */
+.grad{background:linear-gradient(110deg,#ff5c3c,#ffb03a,#fff2d9,#ffb03a,#ff5c3c);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:liquid 5s ease-in-out infinite}
+@keyframes liquid{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,176,58,.16),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::after{opacity:1}
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:active{transform:scale(.97)}
+</style>
+<script>
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+</script>
+</body>
 </html>
